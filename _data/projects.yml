@@ -1,0 +1,31 @@
+- name: Almanac
+  tagline: macOS 菜单栏农历日历
+  description: 原生 macOS 菜单栏中国农历日历，支持节假日角标、会议倒计时与倒数日提醒。
+  language: Swift
+  platform: macOS
+  icon: calendar
+  url: https://github.com/renxinqiang/Almanac
+
+- name: Glean
+  tagline: 截图 OCR · 扫码 · 离线翻译
+  description: 轻量级原生 macOS 菜单栏工具，集成截图文字识别、二维码扫描与离线翻译能力。
+  language: Swift
+  platform: macOS
+  icon: scan
+  url: https://github.com/renxinqiang/Glean
+
+- name: Rightly
+  tagline: Finder 右键菜单增强扩展
+  description: 轻量原生 macOS Finder 右键菜单增强扩展，让日常文件与终端操作更顺手。
+  language: Swift
+  platform: macOS
+  icon: cursor
+  url: https://github.com/renxinqiang/Rightly
+
+- name: Lumen
+  tagline: 极简原生 macOS 专注计时器
+  description: 轻盈克制的原生 macOS 专注计时工具，帮助在工作与阅读中保持心流。
+  language: Swift
+  platform: macOS
+  icon: timer
+  url: https://github.com/renxinqiang/Lumen

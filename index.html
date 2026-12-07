@@ -1,86 +1,208 @@
 ---
 layout: default
 ---
-<div class="home">
+<div class="container home-container">
+  <section class="hero">
+    <div class="hero-eyebrow">
+      <span class="seal-dot" aria-hidden="true"></span>
+      <span>{{ site.location }} · 技术笔记与开源实践</span>
+    </div>
 
-<div class="site-header-container {% if site.cover %}has-cover{% endif %}" {% if site.cover %}style="background-image: url({{ site.cover | prepend: site.baseurl }});"{% endif %}>
-  <div class="scrim {% if site.cover %}has-cover{% endif %}">
-    <header class="site-header">
-      <h1 class="title">{{ site.title }}</h1>
-      {% if site.subtitle %}<p class="subtitle">{{ site.subtitle }}</p>{% endif %}
-    </header>
-  </div>
-</div>
+    <h1 class="hero-motto">
+      <span>不积跬步，无以至千里</span>
+      <span>不积小流，无以成江海</span>
+    </h1>
 
-<div class="wrapper">
-<ul class="post-list">
-  {% for post in paginator.posts %}
-  <li>
-    <h2>
-      <a class="post-link" href="{{ post.url | prepend: site.baseurl }}">{{ post.title }}</a>
-    </h2>
-    <section class="post-excerpt" itemprop="description">
-      <p>{{ post.content | strip_html | truncatewords: 50 }}</p>
-    </section>
-    <section class="post-meta">
-      <div class="post-date">{{ post.date | date: "%B %-d, %Y" }}</div>
-      <div class="post-categories">
-      {% if post.categories.size > 0 %}in {% for cat in post.categories %}
-        {% if site.jekyll-archives %}
-        <a href="{{ site.baseurl }}/category/{{ cat }}">{{ cat | capitalize }}</a>{% if forloop.last == false %}, {% endif %}
-        {% else %}
-        <a href="{{ site.baseurl }}/posts/#{{ cat }}">{{ cat | capitalize }}</a>{% if forloop.last == false %}, {% endif %}
-        {% endif %}
-      {% endfor %}{% endif %}
+    <div class="hero-profile">
+      <img src="{{ site.avatar | relative_url }}" alt="{{ site.author_name }}" class="hero-avatar" width="64" height="64">
+      <div class="hero-bio">
+        <div class="hero-name-row">
+          <span class="hero-name">{{ site.author_name }}</span>
+          <span class="hero-quote">“{{ site.subtitle }}”</span>
+        </div>
+        <p class="hero-desc">
+          后端与系统工程实践者，写过 PHP 源码与性能剖析笔记，也热衷于用 Swift 打造轻盈克制的原生 macOS 效率小工具。
+        </p>
       </div>
-    </section>
-  </li>
-  {% if forloop.last == false %}
-  <hr>
-  {% endif %}
-  {% endfor %}
-</ul>
+    </div>
 
-<nav class="pagination" role="navigation">
-	<p>
-    {% if paginator.previous_page %}
-			{% if paginator.page == 2 %}
-			<a class="newer-posts" href="{% if site.baseurl %}{{ site.baseurl }}{% endif %}/">
-        <span class="fa-stack fa-lg">
-          <i class="fa fa-square fa-stack-2x"></i>
-          <i class="fa fa-angle-double-left fa-stack-1x fa-inverse"></i>
-        </span>
+    <div class="hero-cta">
+      <a href="{{ '/posts/' | relative_url }}" class="btn btn-primary">
+        <span>浏览技术文章</span>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14M13 5l7 7-7 7"/>
+        </svg>
       </a>
-			{% else %}
-			<a class="newer-posts" href="{{ site.baseurl }}/page{{paginator.previous_page}}">
-				<span class="fa-stack fa-lg">
-					<i class="fa fa-square fa-stack-2x"></i>
-					<i class="fa fa-angle-double-left fa-stack-1x fa-inverse"></i>
-				</span>
-			</a>
-			{% endif %}
-		{% else %}
-		<span class="fa-stack fa-lg">
-      <i class="fa fa-square fa-stack-2x"></i>
-      <i class="fa fa-angle-double-left fa-stack-1x fa-inverse"></i>
-    </span>
-		{% endif %}
-		<span class="page-number">Page {{ paginator.page }} of {{ paginator.total_pages }}</span>
-		{% if paginator.next_page %}
-		<a class="newer-posts" href="{{ site.baseurl }}/page{{paginator.next_page}}">
-      <span class="fa-stack fa-lg">
-        <i class="fa fa-square fa-stack-2x"></i>
-        <i class="fa fa-angle-double-right fa-stack-1x fa-inverse"></i>
-      </span>
-    </a>
-		{% else %}
-		<span class="fa-stack fa-lg">
-      <i class="fa fa-square fa-stack-2x"></i>
-      <i class="fa fa-angle-double-right fa-stack-1x fa-inverse"></i>
-    </span>
-		{% endif %}
-	</p>
-</nav>
+      <a href="https://github.com/{{ site.github_username }}" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+        <span>GitHub 主页</span>
+      </a>
+      <a href="{{ '/about/' | relative_url }}" class="btn btn-ghost">
+        <span>关于我</span>
+      </a>
+    </div>
 
-</div>
+    <div class="hero-stats" aria-label="站点概览">
+      <div class="stat-item">
+        <span class="stat-value">{{ site.posts.size }}</span>
+        <span class="stat-label">篇技术笔记</span>
+      </div>
+      <span class="stat-divider" aria-hidden="true"></span>
+      <div class="stat-item">
+        <span class="stat-value">{{ site.data.projects.size }}</span>
+        <span class="stat-label">款原生 macOS 工具</span>
+      </div>
+      <span class="stat-divider" aria-hidden="true"></span>
+      <div class="stat-item">
+        <span class="stat-value">PHP · Swift · Python</span>
+        <span class="stat-label">主力技术方向</span>
+      </div>
+    </div>
+  </section>
+
+  {% if site.data.projects.size > 0 %}
+  <section class="home-section" id="projects">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">开源作品</h2>
+        <p class="section-subtitle">近期使用 Swift 构建的轻量级原生 macOS 效率工具</p>
+      </div>
+      <a href="https://github.com/{{ site.github_username }}?tab=repositories" class="section-more" target="_blank" rel="noopener noreferrer">
+        <span>全部仓库</span>
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M7 17 17 7M7 7h10v10"/>
+        </svg>
+      </a>
+    </div>
+
+    <div class="projects-grid">
+      {% for project in site.data.projects %}
+      <a href="{{ project.url }}" class="project-card" target="_blank" rel="noopener noreferrer">
+        <div class="project-top">
+          <div class="project-icon" aria-hidden="true">
+            {% case project.icon %}
+              {% when 'calendar' %}
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="18" rx="2"/>
+                  <path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/>
+                </svg>
+              {% when 'scan' %}
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/>
+                  <path d="M7 12h10"/>
+                </svg>
+              {% when 'cursor' %}
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m4 4 7.07 17 2.51-7.39L21 11.07z"/>
+                  <path d="m13.5 13.5 6 6"/>
+                </svg>
+              {% else %}
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="13" r="8"/>
+                  <path d="M12 9v4l2.5 1.5M9 2h6"/>
+                </svg>
+            {% endcase %}
+          </div>
+          <svg class="project-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17 17 7M7 7h10v10"/>
+          </svg>
+        </div>
+
+        <div class="project-body">
+          <h3 class="project-name">{{ project.name }}</h3>
+          <p class="project-tagline">{{ project.tagline }}</p>
+          <p class="project-desc">{{ project.description }}</p>
+        </div>
+
+        <div class="project-meta">
+          <span class="lang-badge">
+            <span class="lang-dot" aria-hidden="true"></span>
+            {{ project.language }}
+          </span>
+          <span class="platform-badge">{{ project.platform }}</span>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  <section class="home-section" id="writing">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">技术文章</h2>
+        <p class="section-subtitle">围绕 PHP 底层源码、性能调优与算法逻辑的实战记录</p>
+      </div>
+      <a href="{{ '/posts/' | relative_url }}" class="section-more">
+        <span>归档与搜索</span>
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14M13 5l7 7-7 7"/>
+        </svg>
+      </a>
+    </div>
+
+    {% if paginator and paginator.posts %}
+      {% assign feed_posts = paginator.posts %}
+    {% else %}
+      {% assign feed_posts = site.posts %}
+    {% endif %}
+
+    <div class="article-list">
+      {% for post in feed_posts %}
+      {% assign chars = post.content | strip_html | strip_newlines | size %}
+      {% assign mins = chars | divided_by: 350 | plus: 1 %}
+      <article class="article-card">
+        <div class="article-card-meta">
+          {% if post.categories.size > 0 %}
+            {% for cat in post.categories %}
+            <a href="{{ '/posts/' | relative_url }}#{{ cat | url_encode }}" class="pill-badge">{{ cat }}</a>
+            {% endfor %}
+          {% endif %}
+          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time>
+          <span class="meta-dot">·</span>
+          <span>约 {{ mins }} 分钟阅读</span>
+        </div>
+
+        <h3 class="article-card-title">
+          <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+        </h3>
+
+        <p class="article-card-excerpt">
+          {{ post.summary | default: post.description | default: post.excerpt | strip_html | strip_newlines | truncate: 130 }}
+        </p>
+
+        <div class="article-card-footer">
+          <div class="article-card-tags">
+            {% for tag in post.tags limit:4 %}
+            <a href="{{ '/posts/' | relative_url }}?tag={{ tag | url_encode }}" class="mini-tag"># {{ tag }}</a>
+            {% endfor %}
+          </div>
+          <a href="{{ post.url | relative_url }}" class="read-more">
+            <span>阅读全文</span>
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 5l7 7-7 7"/>
+            </svg>
+          </a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+
+    {% if paginator and paginator.total_pages > 1 %}
+    <nav class="pagination" aria-label="文章分页">
+      {% if paginator.previous_page %}
+        <a class="pager-btn" href="{% if paginator.page == 2 %}{{ '/' | relative_url }}{% else %}{{ paginator.previous_page_path | relative_url }}{% endif %}">← 上一页</a>
+      {% else %}
+        <span class="pager-btn is-disabled">← 上一页</span>
+      {% endif %}
+
+      <span class="pager-status">第 {{ paginator.page }} / {{ paginator.total_pages }} 页</span>
+
+      {% if paginator.next_page %}
+        <a class="pager-btn" href="{{ paginator.next_page_path | relative_url }}">下一页 →</a>
+      {% else %}
+        <span class="pager-btn is-disabled">下一页 →</span>
+      {% endif %}
+    </nav>
+    {% endif %}
+  </section>
 </div>
