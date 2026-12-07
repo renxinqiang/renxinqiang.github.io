@@ -338,6 +338,11 @@ input {
   background: var(--bg-subtle);
 }
 
+.btn-sm {
+  padding: 7px 14px;
+  font-size: 0.85rem;
+}
+
 .pill-badge {
   display: inline-flex;
   align-items: center;
@@ -600,43 +605,58 @@ a.tag-chip:hover {
 
 .project-top {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
+  gap: 12px;
   margin-bottom: 14px;
 }
 
-.project-icon {
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
+.project-icon-link {
+  display: inline-flex;
+  border-radius: 12px;
+  transition: transform var(--transition-fast);
+}
+
+.project-card:hover .project-icon-link {
+  transform: scale(1.04);
+}
+
+.app-squircle {
+  display: block;
+  flex-shrink: 0;
+  filter: drop-shadow(0 6px 12px rgba(28, 27, 25, 0.14));
+}
+
+[data-theme="dark"] .app-squircle {
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.45));
+}
+
+.project-badges {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  background: var(--accent-soft);
-  color: var(--accent);
-  border: 1px solid var(--accent-border);
-}
-
-.project-arrow {
-  color: var(--text-muted);
-  transition: transform var(--transition-fast), color var(--transition-fast);
-}
-
-.project-card:hover .project-arrow {
-  color: var(--accent);
-  transform: translate(2px, -2px);
+  gap: 8px;
+  font-size: 0.78rem;
 }
 
 .project-name {
-  margin: 0 0 2px;
-  font-size: 1.08rem;
+  margin: 0 0 3px;
+  font-size: 1.12rem;
   font-weight: 650;
   color: var(--text);
 }
 
+.project-name a {
+  color: inherit;
+  transition: color var(--transition-fast);
+}
+
+.project-card:hover .project-name a {
+  color: var(--accent);
+}
+
 .project-tagline {
   margin: 0 0 8px;
-  font-size: 0.84rem;
+  font-size: 0.85rem;
   font-weight: 500;
   color: var(--accent);
 }
@@ -644,7 +664,7 @@ a.tag-chip:hover {
 .project-desc {
   margin: 0 0 18px;
   font-size: 0.9rem;
-  line-height: 1.65;
+  line-height: 1.66;
   color: var(--text-secondary);
 }
 
@@ -653,10 +673,51 @@ a.tag-chip:hover {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding-top: 12px;
+  padding-top: 13px;
   border-top: 1px dashed var(--border);
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   color: var(--text-muted);
+}
+
+.project-cta-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 600;
+  color: var(--accent);
+  transition: color var(--transition-fast);
+}
+
+.project-cta-primary svg {
+  transition: transform var(--transition-fast);
+}
+
+.project-cta-primary:hover {
+  color: var(--accent-hover);
+}
+
+.project-cta-primary:hover svg {
+  transform: translateX(3px);
+}
+
+.project-cta-repo {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  font-size: 0.79rem;
+  font-weight: 500;
+  transition: border-color var(--transition-fast), color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.project-cta-repo:hover {
+  color: var(--text);
+  border-color: var(--border-strong);
+  background: var(--bg-hover);
 }
 
 .lang-badge {
@@ -1227,6 +1288,203 @@ a.pager-btn:hover {
   height: 22px;
   border-radius: 50%;
   object-fit: cover;
+}
+
+/* App Showcase Header Card & Promotional Components */
+.app-showcase {
+  margin-top: 22px;
+  padding: 20px 22px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.app-showcase-top {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.app-showcase-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.app-showcase-name-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.app-showcase-name {
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.app-showcase-badge {
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+}
+
+.app-showcase-tagline {
+  margin: 0 0 6px;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.app-showcase-specs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.app-showcase-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--border);
+}
+
+/* Feature Cards Grid inside Promo Articles */
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 1.4em 0 1.8em;
+}
+
+.feature-card {
+  padding: 18px 20px;
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  transition: border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.feature-card:hover {
+  border-color: var(--accent-border);
+  transform: translateY(-1px);
+}
+
+.feature-card-title {
+  font-size: 0.98rem;
+  font-weight: 650;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.prose .feature-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.66;
+  color: var(--text-secondary);
+}
+
+/* App Family Cross-Promo Strip */
+.app-family {
+  margin-top: 42px;
+  padding: 20px 22px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+}
+
+.app-family-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.app-family-title {
+  font-size: 0.95rem;
+  font-weight: 650;
+  color: var(--text);
+}
+
+.app-family-sub {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.app-family-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.app-family-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 11px 13px;
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  transition: border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.app-family-item:hover {
+  border-color: var(--accent-border);
+  transform: translateY(-1px);
+}
+
+.app-family-item.is-current {
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+}
+
+.app-family-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.app-family-name {
+  font-size: 0.9rem;
+  font-weight: 650;
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.app-family-name em {
+  font-style: normal;
+  font-size: 0.7rem;
+  font-weight: 500;
+  padding: 1px 6px;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: #FAF9F6;
+}
+
+.app-family-tag {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* Sticky Desktop TOC & Mobile TOC */
@@ -2024,6 +2282,15 @@ a.pager-card:hover .pager-title {
 
   .projects-grid {
     grid-template-columns: 1fr;
+  }
+
+  .feature-grid,
+  .app-family-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .app-showcase-top {
+    align-items: flex-start;
   }
 
   .article-card {

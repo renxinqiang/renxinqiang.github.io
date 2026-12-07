@@ -26,12 +26,12 @@ permalink: /about/
 
 ### 原生 macOS Swift 工具
 
-| 项目 | 定位 | 简介 |
-| --- | --- | --- |
-| [Almanac](https://github.com/renxinqiang/Almanac) | 菜单栏日历 | 原生 macOS 菜单栏中国农历日历，支持节假日角标、会议倒计时与倒数日提醒 |
-| [Glean](https://github.com/renxinqiang/Glean) | 效率工具 | 轻量级原生 macOS 菜单栏工具，集成截图 OCR、二维码扫描与离线翻译 |
-| [Rightly](https://github.com/renxinqiang/Rightly) | Finder 扩展 | 轻量原生 macOS Finder 右键菜单增强扩展 |
-| [Lumen](https://github.com/renxinqiang/Lumen) | 专注计时 | 极简原生 macOS 专注计时器 |
+| 项目 | 定位 | 简介 | 链接 |
+| --- | --- | --- | --- |
+| **Almanac** | 菜单栏日历 | 原生 macOS 菜单栏农历日历，支持节假日「休/班」角标、7 大平台一键入会与倒数日 | [介绍]({{ '/2026/12/07/almanac/' | relative_url }}) · [GitHub](https://github.com/renxinqiang/Almanac) |
+| **Glean** | 截图 OCR / 翻译 | 按 `⇧⌘2` 框选即取字，基于 Vision 本地离线识别中英繁与二维码并支持原生翻译 | [介绍]({{ '/2026/12/07/glean/' | relative_url }}) · [GitHub](https://github.com/renxinqiang/Glean) |
+| **Rightly** | Finder 扩展 | 轻量原生 macOS Finder 右键增强，支持 8 种模板新建与终端/编辑器直达 | [介绍]({{ '/2026/12/07/rightly/' | relative_url }}) · [GitHub](https://github.com/renxinqiang/Rightly) |
+| **Lumen** | 专注计时 | 极简原生深色微光专注计时器，5/15/25 分钟三档，关窗即退零常驻 | [介绍]({{ '/2026/12/06/lumen/' | relative_url }}) · [GitHub](https://github.com/renxinqiang/Lumen) |
 
 ### 早期实验与练手项目
 

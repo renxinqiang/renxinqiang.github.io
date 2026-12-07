@@ -1,0 +1,84 @@
+---
+layout: post
+title: "Lumen：一圈微光，极简原生 macOS 专注计时器"
+date: 2026-12-06 20:00:00 +0800
+author: Ren Xin Qiang
+categories: [macOS应用]
+tags: [Lumen, macOS, Swift, 专注计时, 番茄钟, 开源工具]
+summary: "把复杂功能全部拿掉的原生 macOS 小专注计时器：选 5 / 15 / 25 分钟，在微光圆环中央写下这一轮要做的事，到点轻响，关窗即走。"
+app:
+  name: "Lumen"
+  icon: "lumen"
+  badge: "开源 · 极简专注"
+  tagline: "选一轮时长，写下这一轮要做的事，让一圈微光陪你进入心流。"
+  requirement: "macOS 14.0+ · Apple Silicon"
+  stack: "SwiftUI · AppKit（单文件极简实现）"
+  repo: "https://github.com/renxinqiang/Lumen"
+---
+
+很多计时器和番茄钟软件越做越重：先让你注册账号、建项目分类、选白噪音套餐、看每日专注排行榜……往往还没开始做事，注意力就已经在配置工具的过程中耗光了。
+
+**Lumen** 想做一件彻底相反的事：**克制到只剩一件事**。打开窗口，选一轮时长，在圆环中央写下此刻唯一想推进的小目标，然后按下开始——剩下的，交给时间。
+
+## 核心亮点
+
+<div class="feature-grid">
+  <div class="feature-card">
+    <div class="feature-card-title">三档刚刚好的时长</div>
+    <p>内置 <strong>5 分钟</strong>（破冰启动）、<strong>15 分钟</strong>（短冲刺）、<strong>25 分钟</strong>（经典专注）三档节奏，不必纠结复杂参数。</p>
+  </div>
+  <div class="feature-card">
+    <div class="feature-card-title">圆环中央写下当下目标</div>
+    <p>只需写一句这一轮要完成的事；这句话会自动保存在本机，下次打开应用时依然静静待在原地。</p>
+  </div>
+  <div class="feature-card">
+    <div class="feature-card-title">深色微光圆环视觉</div>
+    <p>原生深色无标题栏紧凑窗口，暖琥珀与微光圆环随倒计时平滑推进，支持开始、暂停、继续与一键重置。</p>
+  </div>
+  <div class="feature-card">
+    <div class="feature-card-title">用完即走，零后台打扰</div>
+    <p>计时结束轻响一声提示音；关闭窗口后应用直接退出，不留后台进程、不占内存、不发焦虑弹窗。</p>
+  </div>
+</div>
+
+## 为什么值得放在你的桌面上？
+
+### 1. 用「5 分钟」打破拖延，用「25 分钟」进入深水区
+
+面对棘手的需求或长文档，最难的往往不是坚持半小时，而是迈出头五分钟。Lumen 把三档时长收束为 **5 / 15 / 25 分钟**，让你既能用 5 分钟低压力热身，也能在状态起来后顺手开启一轮完整的 25 分钟专注。
+
+### 2. 单句聚焦，把屏幕还给正在做的事
+
+没有待办列表、没有子任务树，圆环正中只留一行字的空间。写下「修完登录态刷新 Bug」或「读完这一节源码」即可动身；即使中途关闭应用，这句话也会自动持久化在本地 `UserDefaults` 里，方便下次回来接着推进。
+
+### 3. 单文件纯 Swift，代码本身也像工艺品
+
+整个 Lumen 应用的核心代码浓缩在单一的 `Sources/LumenApp.swift` 文件中，直接基于 `SwiftUI` 与 `AppKit` 构建，无任何第三方库与冗余资源。如果你想学习如何用纯命令行 `swiftc` 打造一款精致的原生 macOS 桌面小应用，它的源码本身就是极佳的参考样本。
+
+## 快速编译与安装
+{: #install}
+
+需要 **Apple Silicon Mac + macOS 14.0 或更新版本** 以及 Xcode 命令行工具，无需打开 Xcode，几秒即可编译运行：
+
+```bash
+git clone https://github.com/renxinqiang/Lumen.git
+cd Lumen
+
+# 一键编译并自动生成应用图标与 Lumen.app
+./build.sh
+
+# 启动进入专注
+open Lumen.app
+```
+
+> `Lumen.app` 为本地编译产物，采用本机 ad-hoc 签名，编译完成后即可直接双击或通过命令打开体验。
+
+## 技术规格
+
+| 项目 | 说明 |
+| --- | --- |
+| 开源仓库 | [github.com/renxinqiang/Lumen](https://github.com/renxinqiang/Lumen) |
+| 运行平台 | macOS 14.0+（Apple Silicon） |
+| 计时档位 | 5 分钟 · 15 分钟 · 25 分钟 |
+| 核心框架 | `SwiftUI` · `AppKit`（无标题栏暗色窗口） |
+| 数据与生命周期 | 本机记忆当前任务语句；关闭窗口自动退出，零常驻进程 |

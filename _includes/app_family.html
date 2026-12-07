@@ -1,0 +1,23 @@
+{% if site.data.projects.size > 0 %}
+<section class="app-family" aria-label="更多原生 macOS 开源作品">
+  <div class="app-family-head">
+    <span class="app-family-title">原生 macOS 工具系列</span>
+    <span class="app-family-sub">零 Electron · 纯 Swift · 隐私优先</span>
+  </div>
+  <div class="app-family-grid">
+    {% for item in site.data.projects %}
+    {% assign is_current = false %}
+    {% if page.app and page.app.name == item.name %}
+      {% assign is_current = true %}
+    {% endif %}
+    <a href="{{ item.post_url | default: item.url | relative_url }}" class="app-family-item{% if is_current %} is-current{% endif %}">
+      {% include app_icon.html name=item.icon size=34 uid=item.name %}
+      <div class="app-family-info">
+        <span class="app-family-name">{{ item.name }}{% if is_current %} <em>当前</em>{% endif %}</span>
+        <span class="app-family-tag">{{ item.tagline }}</span>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}

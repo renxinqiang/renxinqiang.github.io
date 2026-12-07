@@ -1,31 +1,35 @@
 - name: Almanac
-  tagline: macOS 菜单栏农历日历
-  description: 原生 macOS 菜单栏中国农历日历，支持节假日角标、会议倒计时与倒数日提醒。
+  tagline: macOS 菜单栏农历日历与会议助手
+  description: 内置农历节气与法定「休/班」调休角标，支持 7 大会议平台一键入会与灵活循环倒数日。
   language: Swift
-  platform: macOS
-  icon: calendar
+  platform: macOS 14.0+
+  icon: almanac
+  post_url: /2026/12/07/almanac/
   url: https://github.com/renxinqiang/Almanac
 
 - name: Glean
-  tagline: 截图 OCR · 扫码 · 离线翻译
-  description: 轻量级原生 macOS 菜单栏工具，集成截图文字识别、二维码扫描与离线翻译能力。
+  tagline: 截图 OCR · 扫码 · 原生离线翻译
+  description: 按 ⇧⌘2 框选屏幕即取字，基于 Apple Vision 本地离线识别中英繁与二维码，支持智能合并段落与原生翻译。
   language: Swift
-  platform: macOS
-  icon: scan
+  platform: macOS 14.4+
+  icon: glean
+  post_url: /2026/12/07/glean/
   url: https://github.com/renxinqiang/Glean
 
 - name: Rightly
-  tagline: Finder 右键菜单增强扩展
-  description: 轻量原生 macOS Finder 右键菜单增强扩展，让日常文件与终端操作更顺手。
+  tagline: 轻快无冗余的 Finder 右键增强扩展
+  description: 支持 8 种常用模板一键新建文件、复制路径与文件名，快速在常用终端与代码编辑器中打开，改配置无需重启 Finder。
   language: Swift
-  platform: macOS
-  icon: cursor
+  platform: macOS 14.0+
+  icon: rightly
+  post_url: /2026/12/07/rightly/
   url: https://github.com/renxinqiang/Rightly
 
 - name: Lumen
   tagline: 极简原生 macOS 专注计时器
-  description: 轻盈克制的原生 macOS 专注计时工具，帮助在工作与阅读中保持心流。
+  description: 5 / 15 / 25 分钟三档时长，在深色微光圆环中央写下这一轮要做的事，到点轻响、关窗即退。
   language: Swift
-  platform: macOS
-  icon: timer
+  platform: macOS 14.0+
+  icon: lumen
+  post_url: /2026/12/06/lumen/
   url: https://github.com/renxinqiang/Lumen

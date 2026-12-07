@@ -1,0 +1,97 @@
+---
+layout: post
+title: "Almanac：常驻 macOS 菜单栏的原生农历日历与会议助手"
+date: 2026-12-07 16:00:00 +0800
+author: Ren Xin Qiang
+categories: [macOS应用]
+tags: [Almanac, macOS, Swift, 菜单栏, 农历日历, 开源工具]
+summary: "一款专为国内职场与日常节律打造的原生 Swift 菜单栏日历：内置农历节气、法定「休/班」调休角标、7 大会议平台一键入会与循环倒数日。"
+app:
+  name: "Almanac"
+  icon: "almanac"
+  badge: "开源 · 菜单栏"
+  tagline: "把农历节气、法定调休、会议倒计时与倒数日，轻轻放进 macOS 菜单栏。"
+  requirement: "macOS 14.0+ · Apple Silicon"
+  stack: "SwiftUI · AppKit · EventKit"
+  repo: "https://github.com/renxinqiang/Almanac"
+---
+
+如果你每天在 Mac 上工作，大概率遇到过这些小困扰：系统原生日历不显示国内调休，一到节前还得打开浏览器搜「哪天补班」；开会前五分钟手忙脚乱翻飞书、腾讯会议或系统日程找入会链接；发薪日、生日、纪念日分散在各种 App 里，总想在抬头一眼能看到的地方有个轻提醒。
+
+**Almanac** 就是为了把这些高频小事一次收拢而做的——纯原生 Swift 编写，常驻 macOS 顶部菜单栏，点开即看、用完即收，不占程序坞，也不打扰注意力。
+
+## 核心亮点
+
+<div class="feature-grid">
+  <div class="feature-card">
+    <div class="feature-card-title">菜单栏智能倒计时</div>
+    <p>平时安静显示当前日期与星期（可选农历）；遇到即将开始的会议，在开会前 60 分钟至开会后 10 分钟内自动切换为会议倒计时。</p>
+  </div>
+  <div class="feature-card">
+    <div class="feature-card-title">农历、干支与二十四节气</div>
+    <p>符合国内习惯的「周一为首日」月历视图，清晰呈现农历日期、干支生肖、传统节日（含除夕）以及完整的二十四节气。</p>
+  </div>
+  <div class="feature-card">
+    <div class="feature-card-title">法定「休 / 班」调休角标</div>
+    <p>内置 2025–2027 年中国法定节假日与调休数据，醒目标注「休」与「班」，并自动从 <code>holiday-cn</code> 联网刷新本地缓存。</p>
+  </div>
+  <div class="feature-card">
+    <div class="feature-card-title">7 大会议平台一键入会</div>
+    <p>通过 EventKit 读取系统日历日程，自动提取腾讯会议、飞书、Zoom、钉钉、Google Meet、Teams、Webex 链接，点一下直接入会。</p>
+  </div>
+</div>
+
+## 藏在细节里的顺手体验
+
+### 1. 抬头就能确认：今天休不休、几分钟后开会
+
+菜单栏信息保持高度克制：日常仅显示清爽的日期与星期（也可开启农历）；当系统日程中存在即将开始的会议时，Almanac 会在 **开会前 60 分钟至开会后 10 分钟** 自动高亮提示倒计时，避免埋头写代码时错过重要同步会。
+
+### 2. 日程圆点 + 一键入会，告别翻链接
+
+授权系统日历后，月历中凡是有安排的日期都会以小圆点轻标；点击对应日期即可浏览当天日程。只要日程标题、地点或备注里包含以下主流平台的会议链接，Almanac 都会自动解析并给出直达按钮：
+
+- **国内常用**：腾讯会议、飞书会议、钉钉会议
+- **跨国协作**：Zoom、Google Meet、Microsoft Teams、Cisco Webex
+
+### 3. 真正懂日常节奏的「倒数日」
+
+除了常见的一次性倒计时（例如发布日、考试日、出行日），Almanac 还专门打磨了两种高频循环模式：
+
+- **每月重复**：比如每月发薪日或账单日，遇到 2 月或 30 天小月时会自动贴合月末，不会出现日期错位。
+- **每年重复**：适合记录生日、周年纪念日等年度节点，一次设置年年提醒。
+
+## 权限与隐私说明
+
+> **按需授权，零强制绑定**：只有当你主动点击弹窗里的「授权日历」时，Almanac 才会向 macOS 请求 EventKit 系统日历读取权限。即使完全不授权日历，**农历、二十四节气、法定节假日调休与倒数日**依然可以 100% 离线顺畅使用。
+
+## 快速编译与安装
+{: #install}
+
+Almanac 无需打开 Xcode，也不依赖任何第三方 Swift 包。只要你的设备满足 **Apple Silicon Mac + macOS 14.0 或更新版本 + Xcode 命令行工具**，几秒即可本地编译完成：
+
+```bash
+git clone https://github.com/renxinqiang/Almanac.git
+cd Almanac
+
+# （可选）运行农历、节气、调休、会议链接与倒数日单元测试
+./Tests/run.sh
+
+# 一键编译并生成原生 Almanac.app
+./build.sh
+
+# 直接启动体验
+open Almanac.app
+```
+
+> 构建脚本默认采用本机 ad-hoc 签名，编译完成即可直接运行；如需随开机自动启动，也可在应用内启用登录项。
+
+## 技术规格
+
+| 项目 | 说明 |
+| --- | --- |
+| 开源仓库 | [github.com/renxinqiang/Almanac](https://github.com/renxinqiang/Almanac) |
+| 运行平台 | macOS 14.0+（Apple Silicon） |
+| 核心框架 | `SwiftUI` · `AppKit` · `EventKit` · `ServiceManagement` |
+| 节假日数据 | 内置 `2025`–`2027` 年 JSON，支持联网刷新 `holiday-cn` 缓存 |
+| 第三方依赖 | 零外部依赖，自带独立 Swift 单元测试套件 |

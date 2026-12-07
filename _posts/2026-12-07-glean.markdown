@@ -1,0 +1,96 @@
+---
+layout: post
+title: "Glean：快捷键框选即取字的 macOS 原生 OCR 与离线翻译工具"
+date: 2026-12-07 15:00:00 +0800
+author: Ren Xin Qiang
+categories: [macOS应用]
+tags: [Glean, macOS, Swift, OCR, Vision, 离线翻译, 开源工具]
+summary: "常驻 macOS 菜单栏的截图取字小工具：按下 ⇧⌘2 框选屏幕任意区域，基于 Apple Vision 100% 本地识别中英繁文字与二维码，并支持智能合并段落与原生离线翻译。"
+app:
+  name: "Glean"
+  icon: "glean"
+  badge: "开源 · 本地 OCR"
+  tagline: "按 ⇧⌘2 框选屏幕任意区域，离线识别文字、二维码并一键翻译。"
+  requirement: "macOS 14.4+ · Apple Silicon"
+  stack: "SwiftUI · AppKit · Vision · Translation"
+  repo: "https://github.com/renxinqiang/Glean"
+---
+
+看技术文档截图、浏览禁止复制的网页、整理 PDF 论文或会议 PPT 时，想提取屏幕上的几行文字，往往要面对两个痛点：要么被在线 OCR 限次收费，还担心把公司内网代码或敏感信息传到云端；要么识别出来的文字每行都被硬生生截断，复制后还要手动删回车、补空格、修英文断词。
+
+**Glean**（意为“拾穗”）把整件事压缩成了一个下意识动作：**按下 `⇧⌘2` → 框选区域 → 松手即入剪贴板**。全程调用 macOS 原生 Vision 引擎与 Translation 面板，不上传一张图片。
+
+## 核心亮点
+
+<div class="feature-grid">
+  <div class="feature-card">
+    <div class="feature-card-title">全局快捷键，松手即复制</div>
+    <p>随时按下 <code>⇧⌘2</code> 呼出框选（按空格键可一键切换为框选整个窗口），松手瞬间完成识别并自动写入系统剪贴板。</p>
+  </div>
+  <div class="feature-card">
+    <div class="feature-card-title">100% 本地 Vision OCR</div>
+    <p>直接调用 Apple 原生 Vision 框架，支持简体中文、繁体中文与英文高精度识别，无网络要求、不上传任何画面。</p>
+  </div>
+  <div class="feature-card">
+    <div class="feature-card-title">智能中英文段落合并</div>
+    <p>轻量结果浮窗支持一键切换「保留原有换行 / 合并成一段」，自动处理中英文混排空格与英文行尾连字符拼接。</p>
+  </div>
+  <div class="feature-card">
+    <div class="feature-card-title">扫码 + 原生离线翻译</div>
+    <p>框选二维码或条形码时直接解析内容（网址可一键打开）；浮窗内还可直接呼出 macOS 原生 <code>Translation</code> 面板离线翻译。</p>
+  </div>
+</div>
+
+## 为什么日常用起来特别省心？
+
+### 1. 不止能认字，更懂中英文排版合并
+
+很多截图 OCR 识别英文论文或中英混排页面时，直接把视觉换行原样拼成一堆碎行。Glean 在结果浮窗里内置了专用的 `TextTools` 段落重组逻辑，一键合并段落时会自动判断：
+
+- **英文行尾断词连字符**（例如 `config-` + `uration`）：自动去除连字符并无缝拼合为 `configuration`；
+- **纯英文词行间拼接**：自动补足单个空格，避免粘连；
+- **中文及全角标点相邻**：不插入多余空格，贴合中文阅读习惯。
+
+既可以在浮窗里快速微调文字，也能保留原始多行格式复制代码或日志片段。
+
+### 2. 顺手接管二维码识别与外文划词翻译
+
+- **一物两用**：屏幕里遇到公众号链接、内测安装包或会议二维码，不必再掏手机扫——直接 `⇧⌘2` 框一下，Glean 自动识别二维码/条形码内容，若是网址即可一键跳转打开。
+- **原生翻译面板**：阅读英文报错、论文段落或日/英界面说明时，识别后在浮窗里直接唤起 macOS 14.4+ 原生 `Translation` 离线翻译，不必切网页、不必配 API Key。
+
+### 3. 阅后即焚的内存级最近记录
+
+菜单栏下拉列表会临时保存 **最近 8 条识别记录**，方便刚复制了别的内容时点一下重新取回；但这些记录**只驻留内存、退出应用即清空**，绝不在磁盘里偷偷囤积你的屏幕历史。同时支持设置登录时自动启动。
+
+## 权限与隐私说明
+
+> 首次框选截图时，macOS 会请求「**屏幕录制**」权限（仅用于即时读取框选区域画面）。如果你在「系统设置 → 隐私与安全性 → 屏幕录制」中勾选后没有立刻生效，重启一次 `Glean.app` 即可。所有识别与翻译均在本地完成，零图片上传。
+
+## 快速编译与安装
+{: #install}
+
+需要 **Apple Silicon Mac + macOS 14.4 或更新版本**（原生翻译面板需要 14.4+）以及 Xcode 命令行工具，无需打开 Xcode：
+
+```bash
+git clone https://github.com/renxinqiang/Glean.git
+cd Glean
+
+# （可选）运行中英文段落合并与 OCR 单元测试
+./Tests/run.sh
+
+# 一键编译生成 Glean.app
+./build.sh
+
+# 启动应用（默认常驻菜单栏，按 ⇧⌘2 即可开始取字）
+open Glean.app
+```
+
+## 技术规格
+
+| 项目 | 说明 |
+| --- | --- |
+| 开源仓库 | [github.com/renxinqiang/Glean](https://github.com/renxinqiang/Glean) |
+| 运行平台 | macOS 14.4+（Apple Silicon） |
+| 默认快捷键 | `⇧⌘2` 框选区域（框选时按 `Space` 切换单窗口抓取） |
+| 核心框架 | `SwiftUI` · `AppKit` · `Vision` · `Carbon` · 原生 `Translation` |
+| 历史记录策略 | 菜单栏保留最近 8 条内存记录，退出即清空 |

@@ -76,51 +76,45 @@ layout: default
 
     <div class="projects-grid">
       {% for project in site.data.projects %}
-      <a href="{{ project.url }}" class="project-card" target="_blank" rel="noopener noreferrer">
+      <article class="project-card">
         <div class="project-top">
-          <div class="project-icon" aria-hidden="true">
-            {% case project.icon %}
-              {% when 'calendar' %}
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="3" y="4" width="18" height="18" rx="2"/>
-                  <path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/>
-                </svg>
-              {% when 'scan' %}
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/>
-                  <path d="M7 12h10"/>
-                </svg>
-              {% when 'cursor' %}
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="m4 4 7.07 17 2.51-7.39L21 11.07z"/>
-                  <path d="m13.5 13.5 6 6"/>
-                </svg>
-              {% else %}
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="12" cy="13" r="8"/>
-                  <path d="M12 9v4l2.5 1.5M9 2h6"/>
-                </svg>
-            {% endcase %}
+          <a href="{{ project.post_url | default: project.url | relative_url }}" class="project-icon-link" aria-label="查看 {{ project.name }} 产品介绍">
+            {% include app_icon.html name=project.icon size=46 uid=project.name %}
+          </a>
+          <div class="project-badges">
+            <span class="lang-badge">
+              <span class="lang-dot" aria-hidden="true"></span>
+              {{ project.language }}
+            </span>
+            <span class="platform-badge">{{ project.platform }}</span>
           </div>
-          <svg class="project-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M7 17 17 7M7 7h10v10"/>
-          </svg>
         </div>
 
         <div class="project-body">
-          <h3 class="project-name">{{ project.name }}</h3>
+          <h3 class="project-name">
+            <a href="{{ project.post_url | default: project.url | relative_url }}">{{ project.name }}</a>
+          </h3>
           <p class="project-tagline">{{ project.tagline }}</p>
           <p class="project-desc">{{ project.description }}</p>
         </div>
 
-        <div class="project-meta">
-          <span class="lang-badge">
-            <span class="lang-dot" aria-hidden="true"></span>
-            {{ project.language }}
-          </span>
-          <span class="platform-badge">{{ project.platform }}</span>
+        <div class="project-meta project-links">
+          {% if project.post_url %}
+          <a href="{{ project.post_url | relative_url }}" class="project-cta-primary">
+            <span>查看产品介绍</span>
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 5l7 7-7 7"/>
+            </svg>
+          </a>
+          {% endif %}
+          <a href="{{ project.url }}" class="project-cta-repo" target="_blank" rel="noopener noreferrer">
+            <span>GitHub</span>
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7M7 7h10v10"/>
+            </svg>
+          </a>
         </div>
-      </a>
+      </article>
       {% endfor %}
     </div>
   </section>
@@ -129,8 +123,8 @@ layout: default
   <section class="home-section" id="writing">
     <div class="section-head">
       <div>
-        <h2 class="section-title">技术文章</h2>
-        <p class="section-subtitle">围绕 PHP 底层源码、性能调优与算法逻辑的实战记录</p>
+        <h2 class="section-title">最新文章</h2>
+        <p class="section-subtitle">围绕原生 macOS 开源工具、PHP 底层源码与算法逻辑的实战记录</p>
       </div>
       <a href="{{ '/posts/' | relative_url }}" class="section-more">
         <span>归档与搜索</span>

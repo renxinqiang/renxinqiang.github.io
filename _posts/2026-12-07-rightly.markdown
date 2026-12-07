@@ -1,0 +1,96 @@
+---
+layout: post
+title: "Rightly：轻快无冗余的 macOS Finder 右键增强扩展"
+date: 2026-12-07 14:00:00 +0800
+author: Ren Xin Qiang
+categories: [macOS应用]
+tags: [Rightly, macOS, Swift, FinderSync, 效率工具, 开源工具]
+summary: "克制顺手的原生 Finder 右键菜单扩展：支持 8 种模板一键新建文件、复制路径与文件名、在主流终端与代码编辑器中直接打开当前目录，修改配置无需重启 Finder。"
+app:
+  name: "Rightly"
+  icon: "rightly"
+  badge: "开源 · Finder 扩展"
+  tagline: "只保留日常最高频的几个右键动作，让 macOS Finder 回归轻快顺手。"
+  requirement: "macOS 14.0+ · Apple Silicon"
+  stack: "SwiftUI · AppKit · FinderSync"
+  repo: "https://github.com/renxinqiang/Rightly"
+---
+
+macOS 的 Finder 简洁优雅，但在日常办公和开发里，有四个高频动作一直不太顺手：**右键新建空白文件、一键复制完整路径、在当前目录唤起终端、用熟悉的编辑器打开项目文件夹**。
+
+市面上虽然有不少右键增强工具，但往往把菜单塞进几十项很少点到的功能，不仅拖慢右键弹出速度，还常常伴随订阅收费或常驻大内存进程。**Rightly** 反其道而行之——采用官方原生 `FinderSync` 扩展机制，只精雕最常用的四个高频动作，干净、轻快、完全开源。
+
+## 核心亮点
+
+<div class="feature-grid">
+  <div class="feature-card">
+    <div class="feature-card-title">8 种常用模板一键新建</div>
+    <p>内置 <code>.txt</code>、<code>.md</code>、<code>.docx</code>、<code>.xlsx</code>、<code>.json</code>、<code>.html</code>、<code>.py</code>、<code>.sh</code> 模板；新建后自动选中文件，按回车即可改名。</p>
+  </div>
+  <div class="feature-card">
+    <div class="feature-card-title">一键复制路径与文件名</div>
+    <p>选中文件或文件夹时支持复制完整路径或纯文件名；在目录空白处右键，直接复制当前所在目录路径。</p>
+  </div>
+  <div class="feature-card">
+    <div class="feature-card-title">在常用终端中打开</div>
+    <p>支持系统 Terminal、iTerm、Ghostty、Warp，自动检测本机安装情况并隐藏未安装项，菜单始终清爽。</p>
+  </div>
+  <div class="feature-card">
+    <div class="feature-card-title">在常用编辑器中打开</div>
+    <p>支持 VS Code、Cursor、Zed、Sublime Text，同样自动隐藏未安装应用，一键进入开发状态。</p>
+  </div>
+</div>
+
+## 真正为重度用户打磨的小细节
+
+### 1. 新建文件不只是 `touch` 一个空壳
+
+Rightly 在新建文件上做了很多贴心处理：
+
+- **标准 Office 空白包**：新建 `.docx` 和 `.xlsx` 时，并非写入 0 字节假文件（否则 Word/Excel/WPS 打开会报损坏），而是从标准 OOXML 模板生成合法空白文档。
+- **开箱即用的脚本与文本**：新建 `.sh` 脚本会自动赋予可执行权限（`chmod +x`），`.md` 和 `.json` 预置了干净的起始骨架。
+- **防冲突与顺滑改名**：目录里已有同名文件时自动顺延编号；创建成功后 Finder 会立刻高亮选中新文件，敲一下 `Return` 就能直接重命名。
+
+### 2. 自动感知环境，拒绝「僵尸菜单项」
+
+终端支持 **Terminal / iTerm / Ghostty / Warp**，编辑器支持 **VS Code / Cursor / Zed / Sublime Text**。Rightly 会自动探测你电脑上实际安装了哪些工具，**没有安装的一律自动隐藏**，不让无效选项污染右键菜单。
+
+### 3. 设置即时生效，无需重启 Finder
+
+打开主应用 `Rightly.app` 的极简设置窗口，你可以自由勾选右键菜单中要展示哪些新建模板、切换偏好的默认终端与代码编辑器。所有配置通过共享偏好设置即时同步给 `RightlyFinder.appex` 扩展，**改完即生效，完全不需要 `killall Finder`**。
+
+## 快速编译与启用
+{: #install}
+
+需要 **Apple Silicon Mac + macOS 14.0 或更新版本** 以及 Xcode 命令行工具（无需打开 Xcode）：
+
+```bash
+git clone https://github.com/renxinqiang/Rightly.git
+cd Rightly
+
+# （可选）运行文件命名与模板单元测试
+./Tests/run.sh
+
+# 一键编译主 App 与 RightlyFinder.appex 扩展
+./build.sh
+
+# 打开设置主程序
+open Rightly.app
+```
+
+### 启用 Finder 扩展的 3 个步骤
+
+1. 编译并打开 `Rightly.app`；
+2. 点击主窗口内的「**扩展设置…**」，在 macOS 系统扩展列表中勾选 **Rightly**；
+3. 切回 Finder 任意目录右键，即可立即体验增强菜单。
+
+## 技术规格
+
+| 项目 | 说明 |
+| --- | --- |
+| 开源仓库 | [github.com/renxinqiang/Rightly](https://github.com/renxinqiang/Rightly) |
+| 运行平台 | macOS 14.0+（Apple Silicon） |
+| 架构组成 | 主设置 App（`Rightly.app`）+ 原生 Finder 扩展（`RightlyFinder.appex`） |
+| 支持终端 | macOS Terminal · iTerm · Ghostty · Warp |
+| 支持编辑器 | VS Code · Cursor · Zed · Sublime Text |
+| 新建模板 | `.txt` · `.md` · `.docx` · `.xlsx` · `.json` · `.html` · `.py` · `.sh` |
