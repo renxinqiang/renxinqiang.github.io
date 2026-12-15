@@ -263,7 +263,7 @@ flowchart LR
 当你在 Claude Code 中只是输入 "Hello"：
 
 ```mermaid
-pie title Claude Code 输入一次「Hello」的实际 Input Token 构成（总计 20,000+）
+pie title Claude Code「Hello」Input 构成（20,000+）
     "工具定义 JSON Schema (~16,856)" : 16856
     "系统指令与安全规范 (~3,777)" : 3777
     "项目规则 Rules/Skills (~500)" : 500
@@ -301,19 +301,15 @@ pie title Claude Code 输入一次「Hello」的实际 Input Token 构成（总�
 假设你配置了以下规则：
 
 ```mermaid
-flowchart TD
-    subgraph CC["Claude Code 典型配置（always 合计 ~1,500 tokens）"]
-        C1["CLAUDE.md 团队编码规范<br/>~1,200 tokens · 始终加载"]
-        C2[".claude/memory/MEMORY.md<br/>~300 tokens · 始终加载"]
-        C3[".claude/skills/commit.md<br/>~400 tokens · 按需触发"]
-        C4[".claude/skills/review.md<br/>~600 tokens · 按需触发"]
-    end
+flowchart LR
+    CC["Claude Code 配置<br/>always 合计 ~1,500"] --> C1["CLAUDE.md 团队规范 · ~1,200 (始终)"]
+    CC --> C2[".claude/memory/MEMORY.md · ~300 (始终)"]
+    CC --> C3[".claude/skills/commit.md · ~400 (按需)"]
+    CC --> C4[".claude/skills/review.md · ~600 (按需)"]
 
-    subgraph CU["Cursor 典型配置（always 合计 ~1,300 tokens）"]
-        U1[".cursor/rules/style.mdc<br/>~800 tokens · always"]
-        U2[".cursor/rules/testing.mdc<br/>~500 tokens · always"]
-        U3[".cursor/rules/react.mdc<br/>~600 tokens · auto 按需"]
-    end
+    CU["Cursor 配置<br/>always 合计 ~1,300"] --> U1[".cursor/rules/style.mdc · ~800 (always)"]
+    CU --> U2[".cursor/rules/testing.mdc · ~500 (always)"]
+    CU --> U3[".cursor/rules/react.mdc · ~600 (auto)"]
 ```
 
 **每次请求的隐性规则开销**：
@@ -1285,7 +1281,7 @@ flowchart LR
 ### 一张图总结
 
 ```mermaid
-pie title 你以为只花了 5%，实际上一次请求的真实 Token 分布
+pie title 单次 AI 请求真实 Token 分布
     "历史对话消息 (40%)" : 40
     "System Prompt (30%)" : 30
     "工具定义 / RAG 注入 (20%)" : 20

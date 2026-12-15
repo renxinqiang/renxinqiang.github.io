@@ -122,6 +122,50 @@
     });
 
     if (mermaidElements.length > 0) {
+      var fitMermaidSvgs = function () {
+        mermaidElements.forEach(function (el) {
+          var svg = el.querySelector('svg');
+          if (!svg || typeof svg.getBBox !== 'function') return;
+          try {
+            var bbox = svg.getBBox();
+            if (!bbox || !bbox.width || !bbox.height) return;
+
+            var pad = 16;
+            var vx = bbox.x - pad;
+            var vy = bbox.y - pad;
+            var vw = Math.ceil(bbox.width + pad * 2);
+            var vh = Math.ceil(bbox.height + pad * 2);
+
+            svg.setAttribute('viewBox', vx + ' ' + vy + ' ' + vw + ' ' + vh);
+            svg.removeAttribute('height');
+
+            var wrap = el.closest('.mermaid-wrap');
+            var availW = wrap ? Math.max(300, wrap.clientWidth - 32) : 700;
+
+            if (vw <= availW) {
+              svg.setAttribute('width', String(vw));
+              svg.style.width = vw + 'px';
+              svg.style.maxWidth = '100%';
+              svg.style.minWidth = '';
+            } else if (vw <= availW * 1.45) {
+              // Moderate width: scale gently to fit card cleanly with no scrollbar
+              svg.setAttribute('width', '100%');
+              svg.style.width = '100%';
+              svg.style.maxWidth = vw + 'px';
+              svg.style.minWidth = '';
+            } else {
+              // Very wide diagram: keep readable minimum width and scroll smoothly inside card
+              var targetW = Math.min(vw, Math.round(availW * 1.35));
+              svg.setAttribute('width', String(targetW));
+              svg.style.width = targetW + 'px';
+              svg.style.maxWidth = 'none';
+              svg.style.minWidth = targetW + 'px';
+            }
+            svg.style.height = 'auto';
+          } catch (err) {}
+        });
+      };
+
       var renderAllMermaid = function () {
         if (!window.mermaid) return;
         var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
@@ -129,6 +173,17 @@
           startOnLoad: false,
           theme: isDark ? 'dark' : 'neutral',
           securityLevel: 'loose',
+          flowchart: {
+            useMaxWidth: false,
+            htmlLabels: true,
+            curve: 'basis'
+          },
+          sequence: {
+            useMaxWidth: false
+          },
+          pie: {
+            useMaxWidth: false
+          },
           fontFamily: '-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif'
         });
 
@@ -138,15 +193,23 @@
         });
 
         if (typeof window.mermaid.run === 'function') {
-          window.mermaid.run({ nodes: mermaidElements }).catch(function (err) {
+          window.mermaid.run({ nodes: mermaidElements }).then(function () {
+            requestAnimationFrame(fitMermaidSvgs);
+          }).catch(function (err) {
             if (window.console && console.warn) console.warn('Mermaid render error:', err);
           });
         } else if (typeof window.mermaid.init === 'function') {
           window.mermaid.init(undefined, mermaidElements);
+          requestAnimationFrame(fitMermaidSvgs);
         }
       };
 
       onThemeChangeCallbacks.push(renderAllMermaid);
+      var resizeTimer = null;
+      window.addEventListener('resize', function () {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(fitMermaidSvgs, 150);
+      });
 
       var loadMermaidScript = function (urls, index) {
         if (window.mermaid) {

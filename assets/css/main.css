@@ -1856,22 +1856,23 @@ a.pager-btn:hover {
   border-radius: var(--radius-md);
   background: var(--bg-elevated);
   box-shadow: var(--shadow-sm);
-  text-align: center;
+  text-align: left;
+  -webkit-overflow-scrolling: touch;
 }
 
 .mermaid-wrap .mermaid {
-  display: inline-block;
-  min-width: min(100%, 420px);
-  max-width: 100%;
+  display: block;
+  width: 100%;
   line-height: 1.45;
   color: var(--text-secondary);
+  text-align: left;
 }
 
 .mermaid-wrap .mermaid svg {
-  max-width: 100%;
-  height: auto;
   display: block;
   margin: 0 auto;
+  height: auto;
+  overflow: visible;
 }
 
 /* Tables */
