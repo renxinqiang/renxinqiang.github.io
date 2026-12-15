@@ -19,6 +19,7 @@
   /* ------------------------------------------------------------------------
      Theme Toggle (Light / Dark)
      ------------------------------------------------------------------------ */
+  var onThemeChangeCallbacks = [];
   var themeToggle = document.getElementById('theme-toggle');
   if (themeToggle) {
     themeToggle.addEventListener('click', function () {
@@ -28,6 +29,9 @@
       try {
         localStorage.setItem('theme', next);
       } catch (e) {}
+      onThemeChangeCallbacks.forEach(function (fn) {
+        try { fn(next); } catch (err) {}
+      });
     });
   }
 
@@ -94,6 +98,78 @@
   var proseEl = postContent || document.querySelector('.prose');
 
   if (proseEl) {
+    // Convert ```mermaid code blocks before attaching code-copy toolbars
+    var mermaidElements = [];
+    var mermaidBlocks = proseEl.querySelectorAll('div.language-mermaid, pre > code.language-mermaid');
+    mermaidBlocks.forEach(function (node) {
+      var container = node.tagName === 'CODE' ? (node.closest('.highlighter-rouge') || node.parentElement) : node;
+      if (!container || !container.parentNode) return;
+      var codeEl = node.tagName === 'CODE' ? node : node.querySelector('code');
+      var source = (codeEl ? codeEl.textContent : container.textContent || '').trim();
+      if (!source) return;
+
+      var wrap = document.createElement('div');
+      wrap.className = 'mermaid-wrap';
+
+      var target = document.createElement('div');
+      target.className = 'mermaid';
+      target.setAttribute('data-mermaid-source', source);
+      target.textContent = source;
+
+      wrap.appendChild(target);
+      container.parentNode.replaceChild(wrap, container);
+      mermaidElements.push(target);
+    });
+
+    if (mermaidElements.length > 0) {
+      var renderAllMermaid = function () {
+        if (!window.mermaid) return;
+        var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        window.mermaid.initialize({
+          startOnLoad: false,
+          theme: isDark ? 'dark' : 'neutral',
+          securityLevel: 'loose',
+          fontFamily: '-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif'
+        });
+
+        mermaidElements.forEach(function (el) {
+          el.removeAttribute('data-processed');
+          el.textContent = el.getAttribute('data-mermaid-source') || '';
+        });
+
+        if (typeof window.mermaid.run === 'function') {
+          window.mermaid.run({ nodes: mermaidElements }).catch(function (err) {
+            if (window.console && console.warn) console.warn('Mermaid render error:', err);
+          });
+        } else if (typeof window.mermaid.init === 'function') {
+          window.mermaid.init(undefined, mermaidElements);
+        }
+      };
+
+      onThemeChangeCallbacks.push(renderAllMermaid);
+
+      var loadMermaidScript = function (urls, index) {
+        if (window.mermaid) {
+          renderAllMermaid();
+          return;
+        }
+        if (index >= urls.length) return;
+        var script = document.createElement('script');
+        script.src = urls[index];
+        script.async = true;
+        script.onload = renderAllMermaid;
+        script.onerror = function () {
+          loadMermaidScript(urls, index + 1);
+        };
+        document.head.appendChild(script);
+      };
+
+      loadMermaidScript([
+        'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js',
+        'https://unpkg.com/mermaid@10/dist/mermaid.min.js'
+      ], 0);
+    }
+
     // Wrap tables for safe horizontal scrolling on small screens
     proseEl.querySelectorAll('table').forEach(function (table) {
       if (table.parentElement && table.parentElement.classList.contains('table-wrap')) return;

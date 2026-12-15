@@ -1846,6 +1846,34 @@ a.pager-btn:hover {
 .highlight .gd { color: #E06C75; background: rgba(224, 108, 117, 0.14); }
 .highlight .gi { color: #98C379; background: rgba(152, 195, 121, 0.14); }
 
+/* Mermaid Diagrams */
+.mermaid-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.65em 0;
+  padding: 20px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-sm);
+  text-align: center;
+}
+
+.mermaid-wrap .mermaid {
+  display: inline-block;
+  min-width: min(100%, 420px);
+  max-width: 100%;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.mermaid-wrap .mermaid svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
 /* Tables */
 .table-wrap {
   width: 100%;
